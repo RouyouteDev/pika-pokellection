@@ -1,6 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 :root {
+    /* Variables pour le thème sombre des elts */
     --bg: #0D1117;                 /* Fond principal de la page */
     --primary-color: #161B22;      /* Cartes, header, sidebar */
     --secondary-color: #21262D;    /* Boutons secondaires, champs de recherche, survols */
@@ -11,7 +12,7 @@
 
     --accent-color: #FFCB05;       /* Jaune Pikachu principal (CTA, bordure active, étoiles) */
     --accent-hover: #E6B800;       /* Jaune au survol */
-    --accent-subtle: rgba(255, 203, 5, 0.15); /* Fond léger jaune pour les badges */
+    --accent-variant: #ffcb0526;   /* Fond léger jaune pour les badges */
 
     --tertiary-color: #3B4CCA;     /* Bleu Pokémon (ex: badge "À échanger" ou liens) */
     --quaternary-color: #E3350D;   /* Rouge Pokéball (ex: carte manquante / suppression) */
@@ -45,9 +46,19 @@ header{
     align-items: center;
     padding: 1rem;
     background-color: var(--primary-color);
-    img.logo {
-        width: 8dvh;
-        height: auto;
+
+    div.logo-container {
+        color: var(--accent-color);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        .pikatail{
+            color: var(--accent-variant);
+        }
+        img.logo {
+            width: 8dvh;
+            height: auto;
+        }
     }
     nav{
         display: flex;
@@ -61,7 +72,7 @@ header{
             cursor: pointer;
         }
     }
-    select#collection-select {
+    select#collection-select{
         background-color: var(--secondary-color);
         color: var(--text-primary);
         border: 1px solid var(--border-color);
@@ -82,10 +93,18 @@ main{
             color: var(--accent-color);
         }
     }
+    .display-collection{
+        scroll-behavior: smooth;
+        overflow-y: scroll;
+        min-height: 48vh;
+        max-height: 48vh;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(25%, 1fr));
+    }
 }
 
 footer{
-    position: fixed;
+    position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
@@ -104,6 +123,8 @@ footer{
         /* text-align: right; */
         white-space: nowrap;
         li{
+            font-size: var(--font-small);
+            color: var(--text-secondary);
             padding: 0.5rem;
             list-style: none;
         }
@@ -120,11 +141,20 @@ footer{
         border-style: solid;
         width: 100%;
     }
-    p{
+    p.footer-info{
         white-space: nowrap;
+        margin: 1rem 0;
+        font-size: var(--font-small);
+        color: var(--text-secondary);
     }
     a{
         color: var(--accent-color);
         text-decoration: none;
+    }
+    .footer-container{
+        .footer-icons{
+            display: flex;
+            gap: 1rem;
+        }
     }
 }
