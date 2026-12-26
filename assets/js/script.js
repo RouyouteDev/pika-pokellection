@@ -19,21 +19,15 @@ function createCard(collection, reference) {
     const cardDiv = document.createElement("div");
     cardDiv.classList.add("card");
 
-    const cardImg = document.createElement("img");
-    cardImg.src = "dir image";
-    cardImg.title = "image title";
-    cardImg.alt = "reference";
-    cardDiv.appendChild(cardImg);
-
     const paragraphDiv = document.createElement("div");
     paragraphDiv.classList.add("card-info");
     
     const cardPC = document.createElement("p");
-    cardPC.textContent = `${collection}`;
+    cardPC.textContent = `${collection} - ${reference[0]}`;
     paragraphDiv.appendChild(cardPC);
 
     const cardPR = document.createElement("p");
-    cardPR.textContent = `${reference}`;
+    cardPR.textContent = `reference: ${reference[1]}`;
     paragraphDiv.appendChild(cardPR);
 
     const btnsDiv = document.createElement("div");
@@ -49,24 +43,30 @@ function createCard(collection, reference) {
     btnRemove.textContent = "Remove -";
     btnsDiv.appendChild(btnRemove);
 
+    const cardImg = document.createElement("img");
+    cardImg.src = `./assets/img/cards-imgs/${collection}/${reference[1].replace("/", "-")}.png`;
+    cardImg.title = "image title";
+    cardImg.alt = "reference";
+    
     const infoDiv = document.createElement("div");
     infoDiv.classList.add("card-info-container");
     infoDiv.appendChild(paragraphDiv);
-    infoDiv.appendChild(btnsDiv);
     cardDiv.appendChild(infoDiv);
+    cardDiv.appendChild(cardImg);
+    cardDiv.appendChild(btnsDiv);
     
     // RETURN HTML ELT:
     // <div class="card">
     //      <img src="dir image" title="image title" alt="reference">
     //      <div class="card-info-container">
     //          <div class="card-info">
-    //              <p>%collection%</p>
+    //              <p>%collection% - %cardName%</p>
     //              <p>%reference%</p>
     //          </div>
-    //          <div class="card-btns">
-    //              <button class="btn-add">Add +</button>
-    //              <button class="btn-remove">Remove -</button>
-    //          </div>
+    //      </div>
+    //      <div class="card-btns">
+    //          <button class="btn-add">Add +</button>
+    //          <button class="btn-remove">Remove -</button>
     //      </div>
     // </div>
     return cardDiv;
@@ -80,9 +80,8 @@ function displayCollection(references, selectedCollection) {
             if (selectedCollection === "default"){
             }
             else if(selectedCollection === collection){
-                console.log("collection", collection, "reference", reference);
                 cardCounter += 1;
-                displayeltsContainer.appendChild(createCard(collection, reference));
+                displayeltsContainer.appendChild(createCard(collection, references[collection][reference]));
             }
         }
     }
@@ -93,19 +92,25 @@ function displayCounters(){
     const collectionCards = document.querySelector(".collection-info");
     collectionCards.textContent = `${selectedCollection} :`;
     
+    const spanTotal = document.createElement("span");
+    spanTotal.classList.add("cards-total");
+    spanTotal.textContent = "0";
+    collectionCards.appendChild(spanTotal);
+    
+    const spanSeparator = document.createElement("span");
+    spanSeparator.classList.add("cards-separator");
+    spanSeparator.textContent = " / ";
+    collectionCards.appendChild(spanSeparator);
+    
     const spanCurrent = document.createElement("span");
     spanCurrent.classList.add("cards-current");
     spanCurrent.textContent = cardCounter;
     collectionCards.appendChild(spanCurrent);
 
-    const spanSeparator = document.createElement("span");
-    spanSeparator.textContent = " / ";
-    collectionCards.appendChild(spanSeparator);
-
-    const spanTotal = document.createElement("span");
-    spanTotal.classList.add("cards-total");
-    spanTotal.textContent = "0";
-    collectionCards.appendChild(spanTotal);
+    // RETURN HTML ELT:
+    // <p class="collection-info"> %selectedCollection%
+    //  <span class="cards-current">%CurrentCards%</span>
+    //  <span class="cards-separator"> / </span>
+    //  <span class="cards-total">%cardsCounter%</span>
+    // </p>
 }
-
-// <p class="collection-info">Cartes de la collection <span class="cards-current">0</span> / <span class="cards-total">0</span></p>

@@ -15,7 +15,7 @@
     --accent-variant: #ffcb0526;   /* Fond léger jaune pour les badges */
 
     --tertiary-color: #3B4CCA;     /* Bleu Pokémon (ex: badge "À échanger" ou liens) */
-    --quaternary-color: #E3350D;   /* Rouge Pokéball (ex: carte manquante / suppression) */
+    --notsucess-color: #E3350D;   /* Rouge Pokéball (ex: carte manquante / suppression) */
     --success-color: #3FB950;      /* Vert GitHub (ex: carte possédée / collection complète) */
 
     --font-tiny: 0.75rem;
@@ -79,6 +79,12 @@ header{
         border-radius: 5px;
         padding: 0.5rem;
         font-size: var(--font-regular);
+        @media screen and (max-width: 768px) {
+            width: 10rem;
+        }
+    }
+    p:first-child{
+        display: none;
     }
 }
 
@@ -99,24 +105,64 @@ main{
         min-height: 48vh;
         max-height: 48vh;
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(25%, 1fr));
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fill, minmax(15%, 1fr));
         .card{
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            padding: 1rem;
+            align-items: center;
             margin: 0.5rem;
-            background-color: var(--secondary-color);
             border-radius: 10px;
+            background-color: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            text-align: center;
+            .card-info{
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                p{
+                    font-size: var(--font-small);
+                    color: var(--text-secondary);
+                }
+            }
             img{
                 border-radius: 10px;
-                width: 18dvh;
-                height: 25vh;
-                background-color: var(--primary-color);
+                width: 20dvh;
+                height: auto;
             }
-            div p{
+            p, button{
+                margin: 0.25rem 0;
+            }
+
+            button{
+                white-space: nowrap;
+                color: var(--bg);
+                border: none;
+                border-radius: 5px;
+                padding: 0.5rem 1rem;
                 font-size: var(--font-small);
-                color: var(--text-secondary);
-                margin: 0.5rem 0;
+                cursor: pointer;
+            }
+            button:first-child{
+                background-color: var(--success-color);
+            }
+            button:last-child{
+                background-color: var(--notsucess-color);
+            }
+            .card-btns{
+                display: flex;
+                justify-content: space-between;
+                gap: 0.5rem;
+            }
+        }
+        @media screen and (max-width: 768px) {
+            display: flex;
+            flex-direction: column;
+            .card{
+                .card-btns{
+                    flex-direction: column;
+                    width: 30%;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
             }
         }
     }
@@ -160,11 +206,13 @@ footer{
         border-style: solid;
         width: 100%;
     }
-    p.footer-info{
-        white-space: nowrap;
-        margin: 1rem 0;
-        font-size: var(--font-small);
-        color: var(--text-secondary);
+    @media screen and (min-width: 768px) {    
+        p.footer-info{
+            white-space: nowrap;
+            margin: 1rem 0;
+            font-size: var(--font-small);
+            color: var(--text-secondary);
+        }
     }
     a{
         color: var(--accent-color);
