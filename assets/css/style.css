@@ -100,6 +100,25 @@ main{
         max-height: 48vh;
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(25%, 1fr));
+        .card{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 1rem;
+            margin: 0.5rem;
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+            img{
+                border-radius: 10px;
+                width: 18dvh;
+                height: 25vh;
+                background-color: var(--primary-color);
+            }
+            div p{
+                font-size: var(--font-small);
+                color: var(--text-secondary);
+                margin: 0.5rem 0;
+            }
+        }
     }
 }
 
