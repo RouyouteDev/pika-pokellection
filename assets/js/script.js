@@ -18,7 +18,16 @@ collectionSelect.addEventListener("change", (event) => {
 function createCard(collection, reference) {
     const cardDiv = document.createElement("div");
     cardDiv.classList.add("card");
+    cardDiv.dataset.reference = reference[1];
 
+    for (const elt of Object.keys(possessedCards[collection])){
+        if (possessedCards[collection][elt][1] === reference[1]){
+            if (possessedCards[collection][elt][2] > 0) {
+                cardDiv.classList.add("card-possessed");
+            }
+        }
+    }
+    
     const paragraphDiv = document.createElement("div");
     paragraphDiv.classList.add("card-info");
     
@@ -72,7 +81,6 @@ function createCard(collection, reference) {
     return cardDiv;
 }
 
-
 let cardCounter = 0;
 function displayCollection(references, selectedCollection) {
     for (const collection of Object.keys(references)) {
@@ -87,6 +95,18 @@ function displayCollection(references, selectedCollection) {
     }
 }
 
+function createLocalCollection (reference){
+    let possessedCards = {};
+    for (const collection of Object.keys(references)) {
+        possessedCards[collection] = [];
+        for (const reference of Object.keys(references[collection])) {
+            possessedCards[collection].push(references[collection][reference]);
+            possessedCards[collection][reference].push(0);
+        }
+    }
+    localStorage.setItem("possessedCards", JSON.stringify(possessedCards));
+    return possessedCards;
+}
 
 function displayCounters(){
     const collectionCards = document.querySelector(".collection-info");
@@ -114,3 +134,9 @@ function displayCounters(){
     //  <span class="cards-total">%cardsCounter%</span>
     // </p>
 }
+
+if (localStorage.getItem("possessedCards") === null){
+    createLocalCollection(references);
+}
+const possessedCards = JSON.parse(localStorage.getItem("possessedCards"));
+console.log(possessedCards);
