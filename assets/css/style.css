@@ -108,6 +108,9 @@ main{
         gap: 1rem;
         grid-template-columns: repeat(auto-fill, minmax(15%, 1fr));
         .card{
+            &.card-possessed{
+                background-color: rgba(1, 255, 1, 0.121);
+            }
             align-items: center;
             margin: 0.5rem;
             border-radius: 10px;
@@ -131,7 +134,7 @@ main{
             p, button{
                 margin: 0.25rem 0;
             }
-
+            
             button{
                 white-space: nowrap;
                 color: var(--bg);
